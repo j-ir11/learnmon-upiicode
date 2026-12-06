@@ -7,7 +7,6 @@ import { useApp } from '../../context/AppContext'
 import { PLATFORM, TENANT } from '../../config/tenant'
 import Inicio from './Inicio'
 import Misiones from './Misiones'
-import Coleccion from './Coleccion'
 import Conversacion from './Conversacion'
 import Lab from './Lab'
 import Pagos from './Pagos'
@@ -15,7 +14,6 @@ import Pagos from './Pagos'
 const NAV = [
   { to: '/alumno', label: 'Inicio', icon: Home },
   { to: '/alumno/misiones', label: 'Misiones', icon: Target },
-  { to: '/alumno/coleccion', label: 'Colección', icon: Sparkles },
   { to: '/alumno/lab', label: 'Pronunciation Lab', short: 'Lab', icon: Mic },
   { to: '/alumno/conversacion', label: 'Conversación', short: 'Speak', icon: MessagesSquare, module: 'conversacion' },
   { to: '/alumno/pagos', label: 'Mis pagos', short: 'Pagos', icon: Wallet },
@@ -50,9 +48,7 @@ export default function AlumnoApp() {
             <p className="text-[9px] font-bold tracking-[.2em] text-black/35">BY {TENANT.name.toUpperCase()}</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
-            <motion.span key={user.racha} initial={{ scale: 1.3 }} animate={{ scale: 1 }} className="chip bg-orange-100 !px-3 !py-1.5 !text-sm text-orange-600"><Flame size={16} fill="currentColor" /> {user.racha}</motion.span>
             <motion.span key={user.lemonDollars} initial={{ scale: 1.3 }} animate={{ scale: 1 }} className="chip bg-lemon/40 !px-3 !py-1.5 !text-sm text-[#7a6500]"><Coins size={16} /> {user.lemonDollars}</motion.span>
-            <span className="chip hidden bg-lime/25 !px-3 !py-1.5 !text-sm text-forest sm:inline-flex"><Zap size={16} fill="currentColor" /> {user.xp} XP</span>
             <div className="relative">
               <button onClick={() => { setBell((b) => !b); if (!bell) setTimeout(() => api.alumno.leerNotificaciones(user.id), 2500) }} className="relative grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm"><Bell size={18} />
                 {notis.length > 0 && <motion.span animate={{ scale: [1, 1.3, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-red-500 text-[10px] font-bold text-white">{notis.length}</motion.span>}
@@ -85,7 +81,6 @@ export default function AlumnoApp() {
             <Routes>
               <Route index element={<Inicio />} />
               <Route path="misiones" element={<Misiones />} />
-              <Route path="coleccion" element={<Coleccion />} />
               <Route path="lab" element={<Lab />} />
               <Route path="conversacion" element={<Conversacion />} />
               <Route path="pagos" element={<Pagos />} />
