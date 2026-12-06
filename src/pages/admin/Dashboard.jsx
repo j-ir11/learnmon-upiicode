@@ -92,29 +92,8 @@ export default function Dashboard() {
         </div>
       </Section>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <Section delay={.3} title="Cobros pendientes" right={<Badge tone="red">{st.vencidos} vencidos</Badge>}>
-          <div className="divide-y divide-black/5">
-            {porCobrar.map((p, i) => {
-              const a = db.usuarios.find((u) => u.id === p.alumnoId)
-              return (
-                <motion.div key={p.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .35 + i * .05 }} className="flex items-center gap-3 py-3">
-                  <Avatar u={a} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">{fullName(a)}</p>
-                    <p className="text-xs text-black/45">Módulo {p.modulo} · vence {fmtDate(p.fecha)}</p>
-                  </div>
-                  <Badge tone={p.estado === 'Vencido' ? 'red' : 'yellow'}>{p.estado}</Badge>
-                  <span className="w-20 text-right text-sm font-bold">{money(p.monto)}</span>
-                  <button onClick={async () => { await api.pagos.registrar(p.id); toast('Pago registrado correctamente') }} className="rounded-full bg-lime/30 px-3 py-1.5 text-xs font-bold text-forest-dark transition hover:bg-lime"><Wallet size={14} className="mr-1 inline" />Cobrar</button>
-                </motion.div>
-              )
-            })}
-            {!porCobrar.length && <p className="py-6 text-center text-sm text-black/50">Sin cobros pendientes</p>}
-          </div>
-        </Section>
-
-        <div className="space-y-6">
+      <div className="grid gap-6">
+        <div className="grid gap-6 xl:grid-cols-2">
           {promo && (
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35 }} className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-lemon to-[#f9e25a] p-6 shadow-card">
               <Megaphone className="absolute -right-3 -top-3 opacity-15" size={110} />
