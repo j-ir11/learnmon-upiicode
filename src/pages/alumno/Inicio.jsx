@@ -7,7 +7,10 @@ import { Limmy, CountUp } from '../../components/ui'
 import Tree, { stageOf } from './Tree'
 import MissionPlayer from './MissionPlayer'
 import { useStudent } from './useStudent'
-import { daysLeftInMonth, fmtDate, isBirthday } from '../../utils/format'
+import { useApp } from '../../context/AppContext'
+import { Badge } from '../../components/ui'
+import { Wallet, GraduationCap } from 'lucide-react'
+import { daysLeftInMonth, fmtDate, isBirthday, money, cap } from '../../utils/format'
 import { INSIGNIAS, LIMMYS, READINGS } from '../../data/catalogs'
 import { InsIcon } from '../../components/icons'
 import { TENANT } from '../../config/tenant'
@@ -66,7 +69,43 @@ export default function Inicio() {
 
       </div>
 
+      <StudentInfo user={user} navigate={navigate} />
+
       <AnimatePresence>{s.playing && <MissionPlayer mission={s.playing} onClose={() => s.setPlaying(null)} onFinish={s.finish} />}</AnimatePresence>
+    </div>
+  )
+}
+
+function StudentInfo({ user, navigate }) {
+  const { db } = useApp()
+  const misPagos = db.pagos.filter((p) => p.alumnoId === user.id)
+  const prox = misPagos.filter((p) => p.estado !== 'Pagado').sort((a, b) => (a.fecha > b.fecha ? 1 : -1))[0]
+  const ultimo = misPagos.filter((p) => p.estado === 'Pagado').sort((a, b) => (a.fecha < b.fecha ? 1 : -1))[0]
+  const g = db.grupos.find((x) => x.alumnos.includes(user.id))
+  const curso = db.cursos.find((c) => c.id === user.cursoId)
+  const prof = g && db.usuarios.find((u) => u.id === g.profesorId)
+  const tone = { Pendiente: 'yellow', Vencido: 'red', Pagado: 'lime' }
+  return (
+    <div className="grid gap-5 lg:grid-cols-2">
+      <div className="card p-6">
+        <div className="mb-4 flex items-center justify-between"><p className="flex items-center gap-2 font-display text-xl font-extrabold"><Wallet size={20} className="text-forest" /> Mis pagos</p><button onClick={() => navigate('/alumno/pagos')} className="text-sm font-bold text-forest">Ver todos</button></div>
+        {prox ? (
+          <div className="flex items-center justify-between rounded-2xl bg-black/[.03] p-4">
+            <div><p className="text-xs font-bold uppercase tracking-wider text-black/45">Próximo pago</p><p className="font-display text-2xl font-extrabold">{money(prox.monto)}</p><p className="text-sm text-black/50">Fecha límite: {fmtDate(prox.fecha)}</p></div>
+            <Badge tone={tone[prox.estado]}>{prox.estado}</Badge>
+          </div>
+        ) : <p className="rounded-2xl bg-lime/15 p-4 text-sm font-semibold">Estás al corriente con tus pagos.</p>}
+        {ultimo && <p className="mt-3 text-sm text-black/50">Último pago: {money(ultimo.monto)} el {fmtDate(ultimo.fecha)}</p>}
+      </div>
+      <div className="card p-6">
+        <p className="mb-4 flex items-center gap-2 font-display text-xl font-extrabold"><GraduationCap size={20} className="text-forest" /> Mi curso</p>
+        <div className="space-y-2 text-sm">
+          <div className="flex justify-between border-b border-black/5 pb-2"><span className="text-black/50">Curso</span><span className="font-semibold">{cap(curso?.nombre || '')}</span></div>
+          <div className="flex justify-between border-b border-black/5 pb-2"><span className="text-black/50">Grupo</span><span className="font-semibold">{g?.nombre || 'Sin asignar'}</span></div>
+          <div className="flex justify-between border-b border-black/5 pb-2"><span className="text-black/50">Horario</span><span className="font-semibold">{g ? g.horario.map((h) => `${h.dia} ${h.hora}`).join(' · ') : '—'}</span></div>
+          <div className="flex justify-between"><span className="text-black/50">Profesor</span><span className="font-semibold">{prof ? `${prof.nombre} ${prof.apPaterno}` : '—'}</span></div>
+        </div>
+      </div>
     </div>
   )
 }
