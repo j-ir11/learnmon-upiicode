@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Pencil, Trash2, Users, UserRound, GraduationCap, CalendarDays, Plus, X } from 'lucide-react'
 import { PhraseBanner, Field, SelectField, Modal, ConfirmDialog } from '../../components/ui'
 import { useApp } from '../../context/AppContext'
-import { age, todayISO } from '../../utils/format'
+import { age, fmtDate, todayISO } from '../../utils/format'
 
 const DIAS = ['Lunes y Miércoles', 'Martes y Jueves', 'Viernes', 'Sábado']
 const HORAS = ['09:00', '10:00', '11:00', '16:00', '17:00', '18:00', '19:00']
