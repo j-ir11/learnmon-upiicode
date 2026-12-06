@@ -65,32 +65,6 @@ export default function Dashboard() {
         <Stat delay={.26} bg="bg-[#fff1a8] border-[#f4dc6a]" text="text-[#c62828]" iconBg="bg-orange-200/70 text-[#c62828]" Icon={AlertTriangle} BigIcon={AlertTriangle} value={<CountUp to={st.vencidos} />} label="Vencidos" trend="-2%" up={false} />
       </div>
 
-      <Section delay={.2} title={<span className="text-forest">Análisis de Rendimiento</span>}
-        right={<div className="inline-flex rounded-2xl bg-[#eef0ec] p-1">{Object.keys(series).map((k) => (
-          <button key={k} onClick={() => setTab(k)} className="relative rounded-xl px-4 py-1.5 text-sm font-semibold">
-            {tab === k && <motion.span layoutId="charttab" className="absolute inset-0 rounded-xl bg-white shadow" />}
-            <span className={`relative ${tab === k ? 'text-forest-dark' : 'text-black/50'}`}>{k}</span>
-          </button>))}</div>}>
-        <motion.div key={tab} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="mb-4 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white px-4 py-2 text-[13px] font-semibold text-forest-dark shadow-sm">
-          <TrendingUp size={16} /> {s.note}
-        </motion.div>
-        <div className="h-[320px]">
-          <ResponsiveContainer>
-            <AreaChart data={data} margin={{ top: 20, right: 20, left: -8, bottom: 0 }}>
-              <defs>
-                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#badb24" stopOpacity={.45} /><stop offset="100%" stopColor="#badb24" stopOpacity={0} /></linearGradient>
-              </defs>
-              <CartesianGrid vertical={false} stroke="#00000010" />
-              <XAxis dataKey="d" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#555', fontWeight: 600 }} dy={10} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#555', fontWeight: 600 }} tickFormatter={(v) => (s.unit ? `${+(v / 1000).toFixed(1)}k` : v)} />
-              <Tooltip contentStyle={{ borderRadius: 16, border: 'none', boxShadow: '0 10px 30px -10px rgba(0,0,0,.2)' }} formatter={(v, n) => [s.unit ? money(v) : v, n === 'v' ? 'Esta semana' : 'Semana pasada']} />
-              <ReferenceLine y={s.goal} stroke="#444" strokeDasharray="6 6" label={{ value: `OBJETIVO (${s.unit ? s.goal / 1000 + ' k' : s.goal})`, position: 'insideTopRight', fontSize: 11, fontWeight: 700, fill: '#333' }} />
-              <Line type="monotone" dataKey="p" stroke="#e8cf2a" strokeOpacity={.7} strokeWidth={2} strokeDasharray="2 0" dot={false} isAnimationActive animationDuration={1200} />
-              <Area type="monotone" dataKey="v" stroke="#52723e" strokeWidth={3.5} fill="url(#g1)" dot={{ r: 6, fill: '#fff', stroke: '#52723e', strokeWidth: 2.5 }} activeDot={{ r: 8, fill: '#badb24' }} animationDuration={1300} />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-      </Section>
 
       <div className="grid gap-6">
         <div className="grid gap-6 xl:grid-cols-2">
