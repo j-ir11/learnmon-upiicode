@@ -46,7 +46,7 @@ export default function Pagos() {
         {ref && (
           <motion.div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setRef(null)}>
             <motion.div initial={{ y: 40, scale: .9 }} animate={{ y: 0, scale: 1 }} exit={{ y: 40, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-[28px] bg-white p-6 text-center shadow-2xl">
-              <p className="font-display text-xl font-bold">Referencia de pago (demo)</p>
+              <p className="font-display text-xl font-bold">Referencia de pago</p>
               <p className="text-sm text-black/50">Preséntala en recepción o en tu transferencia.</p>
               <p className="mt-4 rounded-2xl bg-sage-soft py-4 font-mono text-xl font-bold tracking-widest">LT-{user.id}-{ref.fecha.replace(/-/g, '').slice(0, 6)}-{ref.modulo}</p>
               <p className="mt-2 text-sm">Monto: <b>{money(desc && ref.id === prox?.id ? desc : ref.monto)}</b></p>

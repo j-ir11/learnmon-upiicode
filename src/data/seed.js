@@ -99,3 +99,54 @@ export const solicitudes = [
     cotizacion: { min: 4000, max: 8000, semanas: '2 a 3', mensual: 99 },
   },
 ]
+
+// ── Más registros para que la escuela se vea como en operación real ──
+const ALUMNOS = [
+  ['SOFIA', 'HERNANDEZ', 'RUIZ', 3, 1], ['DIEGO', 'MARTINEZ', 'LOPEZ', 3, 1], ['VALENTINA', 'GARCIA', 'MORA', 3, 1], ['EMILIANO', 'TORRES', 'NAVA', 3, 1],
+  ['REGINA', 'RAMIREZ', 'SOTO', 4, 2], ['JORGE LUIS', 'MENDOZA', 'PEÑA', 4, 2], ['ANDREA', 'CASTILLO', 'VEGA', 4, 2], ['RICARDO', 'JIMENEZ', 'CRUZ', 4, 2],
+  ['XIMENA', 'MORALES', 'DIAZ', 2, 3], ['SANTIAGO', 'REYES', 'LUNA', 2, 3], ['CAMILA', 'ORTIZ', 'RIOS', 2, 3],
+  ['MATEO', 'GUTIERREZ', 'SILVA', 3, 4], ['RENATA', 'AGUILAR', 'FLORES', 3, 4], ['LEONARDO', 'VARGAS', 'PAZ', 3, 4],
+]
+const precioCurso = (id) => cursos.find((c) => c.id === id).precio
+usuarios.push(
+  { id: 12, rol: 'Profesor', matricula: 'PROF-002', usuario: 'prof_l_ortega_002', nombre: 'Laura', apPaterno: 'Ortega', apMaterno: 'Salas', fechaNac: '1991-11-20', correo: 'laura@lemon.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-03-01', sueldo: 12000, diaPago: 15, horasMes: 24 },
+  { id: 13, rol: 'Profesor', matricula: 'PROF-003', usuario: 'prof_c_rivas_003', nombre: 'Carlos', apPaterno: 'Rivas', apMaterno: 'Mejía', fechaNac: '1996-06-08', correo: 'carlos@lemon.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-05-15', sueldo: 10000, diaPago: 30, horasMes: 20 },
+)
+grupos.push(
+  { id: 2, nombre: 'TEENS-A', profesorId: 12, cursoId: 4, fechaCreacion: '2026-08-12', alumnos: [], horario: [{ dia: 'Lunes', hora: '18:00' }, { dia: 'Miércoles', hora: '18:00' }] },
+  { id: 3, nombre: 'PRESCHOOL-B', profesorId: 13, cursoId: 2, fechaCreacion: '2026-08-14', alumnos: [], horario: [{ dia: 'Martes', hora: '16:00' }, { dia: 'Jueves', hora: '16:00' }] },
+  { id: 4, nombre: 'KIDS-SÁBADO', profesorId: 11, cursoId: 3, fechaCreacion: '2026-09-05', alumnos: [], horario: [{ dia: 'Sábado', hora: '10:00' }] },
+)
+const VENCIDOS = [3, 7, 12]
+const PENDIENTES = [5, 10]
+ALUMNOS.forEach(([nombre, apP, apM, cursoId, grupoId], i) => {
+  const id = 102 + i, n = String(i + 2).padStart(3, '0')
+  usuarios.push({
+    id, rol: 'Alumno', matricula: `STUD-${n}`, usuario: `alu_${nombre[0].toLowerCase()}_${apP.toLowerCase()}_${n}`, nombre, apPaterno: apP, apMaterno: apM,
+    fechaNac: cursoId === 4 ? `200${i % 8}-0${(i % 9) + 1}-1${i % 9}` : `201${(i % 5) + 4}-0${(i % 9) + 1}-2${i % 8}`,
+    correo: `${nombre.split(' ')[0].toLowerCase()}.${apP.toLowerCase()}@gmail.com`, password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-08-0' + ((i % 9) + 1),
+    nivel: cursoId === 4 ? 'Pre-Intermediate' : 'Elementary', modulo: 3, cursoId, tipoCurso: 'Grupal', diaPago: i % 3 ? 15 : 28,
+    lemonDollars: 8 + ((i * 7) % 30), racha: i % 4, xp: 120 + i * 25, progreso: 30 + ((i * 9) % 50), misionesHechas: 1 + (i % 4), limmys: ['classic'], insignias: i % 2 ? ['primera'] : [],
+  })
+  grupos.find((g) => g.id === grupoId).alumnos.push(id)
+  const monto = precioCurso(cursoId), dia = i % 3 ? 15 : 28
+  const actual = VENCIDOS.includes(i) ? 'Vencido' : PENDIENTES.includes(i) ? 'Pendiente' : 'Pagado'
+  pagos.push(
+    { id: pagos.length + 1, alumnoId: id, modulo: 1, cursoId, monto, fecha: `${monthOffset(-2)}-${dia}`, estado: 'Pagado' },
+    { id: pagos.length + 2, alumnoId: id, modulo: 2, cursoId, monto, fecha: `${monthOffset(-1)}-${dia}`, estado: 'Pagado' },
+    { id: pagos.length + 3, alumnoId: id, modulo: 3, cursoId, monto, fecha: `${monthOffset(0)}-${dia}`, estado: actual },
+    { id: pagos.length + 4, alumnoId: id, modulo: 4, cursoId, monto, fecha: `${monthOffset(1)}-${dia}`, estado: 'Pendiente' },
+  )
+})
+grupos.forEach((g) => {
+  [-9, -7, -2].forEach((d, k) => {
+    const registros = {}
+    g.alumnos.forEach((a, j) => { registros[a] = (j + k) % 6 === 0 ? 'A' : (j + k) % 9 === 0 ? 'R' : 'P' })
+    asistencias.push({ id: asistencias.length + 1, grupoId: g.id, fecha: addDays(d), registros })
+  })
+})
+actividad.push(
+  { id: 3, tipo: 'pago', titulo: 'Pago registrado', desc: 'Regina Ramirez pagó $1,800.', fecha: addDays(-2) + ' 18:40', leida: true },
+  { id: 4, tipo: 'sistema', titulo: 'Grupo creado', desc: 'Se abrió el grupo KIDS-SÁBADO con el profesor Roberto Sosa.', fecha: addDays(-3) + ' 12:05', leida: true },
+  { id: 5, tipo: 'pago', titulo: 'Pago vencido', desc: 'Emiliano Torres tiene un pago vencido de $1,500.', fecha: addDays(-4) + ' 09:00', leida: true },
+)

@@ -10,7 +10,7 @@ import { genUsuario, money } from '../../utils/format'
 const ROLES = ['Administrador', 'Profesor', 'Alumno']
 const up = (v) => v.toUpperCase()
 const lettersUp = (max) => (v) => v.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ ]/g, '').slice(0, max)
-const empty = (rol, cursos) => ({ rol, matricula: '', nombre: '', apPaterno: '', apMaterno: '', fechaNac: '', correo: '', password: '', foto: null, cursoId: cursos[0]?.id, tipoCurso: 'Grupal', nivel: 'Elementary', diaPago: 15, sueldo: '' })
+const empty = (rol, cursos) => ({ rol, matricula: '', nombre: '', apPaterno: '', apMaterno: '', fechaNac: '', correo: '', password: '', foto: null, cursoId: cursos[0]?.id, tipoCurso: 'Grupal', nivel: 'Elementary', diaPago: 15, sueldo: '', grupoId: '' })
 
 function validate(f) {
   const e = {}
@@ -52,7 +52,7 @@ function PhotoPicker({ value, onChange }) {
   )
 }
 
-function UserForm({ f, set, errors, nextId, cursos, editing }) {
+function UserForm({ f, set, errors, nextId, cursos, editing, grupos = [] }) {
   const curso = cursos.find((c) => c.id === Number(f.cursoId))
   const rules = [['Mínimo 6 caracteres', f.password?.length >= 6], ['Una letra mayúscula', /[A-Z]/.test(f.password || '')], ['Al menos un número', /\d/.test(f.password || '')]]
   return (
@@ -89,6 +89,7 @@ function UserForm({ f, set, errors, nextId, cursos, editing }) {
               <label key={t} className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" readOnly checked={curso?.tipo === t} className="h-5 w-5 accent-lime" /> Curso {t}</label>
             ))}
           </div>
+          <SelectField label="Grupo" icon={Layers} value={f.grupoId} onChange={(v) => set({ grupoId: v ? Number(v) : '' })} options={[{ value: '', label: 'Sin grupo por ahora' }, ...grupos.map((g) => ({ value: g.id, label: g.nombre }))]} />
           <SelectField label="Nivel del Idioma (Catálogo)" icon={Layers} value={f.nivel} onChange={(v) => set({ nivel: v })} options={TENANT.levels} />
           <Field label="Mensualidad / Precio ($ - Solo lectura)" icon={DollarSign} value={curso?.precio?.toFixed(2)} locked />
           <SelectField label="Día de Pago de Mensualidad" icon={CalendarDays} value={f.diaPago} onChange={(v) => set({ diaPago: Number(v) })} options={[{ value: 15, label: '15 de cada mes' }, { value: 28, label: '28 de cada mes' }]} />
@@ -177,7 +178,7 @@ export default function Usuarios() {
                     </button>
                   ))}
                 </div>
-                <UserForm f={form} set={(p) => setForm((x) => ({ ...x, ...p }))} errors={errors} nextId={nextId} cursos={cursos} />
+                <UserForm f={form} set={(p) => setForm((x) => ({ ...x, ...p }))} errors={errors} nextId={nextId} cursos={cursos} grupos={db.grupos} />
                 <button onClick={submit} disabled={saving} className="btn-lime mt-6 w-full !py-3">{saving ? 'Registrando…' : 'Finalizar Registro'}</button>
               </div>
             </motion.div>

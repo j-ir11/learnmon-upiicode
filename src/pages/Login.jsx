@@ -65,7 +65,6 @@ export default function Login() {
               </div>
               <AnimatePresence>{error && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-500">{error}</motion.p>}</AnimatePresence>
               <motion.button whileHover={{ y: -2 }} whileTap={{ scale: .98 }} className="mt-6 rounded-full bg-lime py-3 font-bold text-ink shadow-lime">Iniciar Sesión</motion.button>
-              <button type="button" onClick={() => setDemo(true)} className="mt-5 text-xs font-bold tracking-[.2em] text-lime-dark hover:text-forest">ACCESO RÁPIDO DEMO</button>
               <p className="mt-6 text-center text-[10px] font-semibold tracking-[.16em] text-black/30">POWERED BY {PLATFORM.name}</p>
             </form>
 

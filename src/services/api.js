@@ -7,7 +7,7 @@
 import * as seed from '../data/seed'
 import { LIMMYS } from '../data/catalogs'
 
-const KEY = 'upiicode_lemontree_db_v2'
+const KEY = 'upiicode_lemontree_db_v3'
 const listeners = new Set()
 const wait = (ms = 350) => new Promise((r) => setTimeout(r, ms))
 const clone = (o) => JSON.parse(JSON.stringify(o))
@@ -94,6 +94,7 @@ export const api = {
       const u = { ...data, id, estado: true, fechaReg: todayISO() }
       if (u.rol === 'Alumno') Object.assign(u, { modulo: 1, lemonDollars: 0, racha: 0, xp: 0, progreso: 0, misionesHechas: 0, limmys: ['classic'], insignias: [] })
       db.usuarios.push(u)
+      if (u.rol === 'Alumno' && u.grupoId) { const g = db.grupos.find((x) => x.id === Number(u.grupoId)); if (g && !g.alumnos.includes(id)) g.alumnos.push(id) }
       if (u.rol === 'Alumno') {
         const curso = db.cursos.find((c) => c.id === u.cursoId)
         db.pagos.push({ id: nextId(db.pagos), alumnoId: id, modulo: 1, cursoId: u.cursoId, monto: curso?.precio || 0, fecha: `${todayISO().slice(0, 8)}${String(u.diaPago).padStart(2, '0')}`, estado: 'Pendiente' })

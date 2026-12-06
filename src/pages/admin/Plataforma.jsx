@@ -257,7 +257,7 @@ export default function Plataforma() {
           <p className="font-display text-lg font-bold">Acompañamiento {PLATFORM.name}</p>
           <p className="text-sm text-black/55">No te adaptas al sistema: el sistema se adapta a tu escuela.</p>
         </div>
-        <button onClick={async () => { await api.reset(); toast('Datos de demostración restablecidos') }} className="btn-ghost text-sm"><RotateCcw size={15} /> Restablecer datos demo</button>
+        {window.location.search.includes('reset') && <button onClick={async () => { await api.reset(); toast('Datos restablecidos') }} className="btn-ghost text-sm"><RotateCcw size={15} /> Restablecer datos</button>}
       </div>
     </div>
   )
