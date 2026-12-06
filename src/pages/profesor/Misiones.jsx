@@ -49,54 +49,43 @@ export default function Misiones() {
       <div className="flex flex-wrap items-center gap-4">
         <div>
           <motion.h2 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="font-display text-3xl font-extrabold">Misiones</motion.h2>
-          <p className="text-sm text-black/50">Las tareas no son tareas: son misiones que el alumno juega en casa.</p>
+          <p className="text-sm text-black/50">Tareas asignadas a tus grupos y su avance de entrega.</p>
         </div>
         <button onClick={open} className="btn-lime ml-auto !py-2.5 text-sm"><Plus size={16} /> Nueva misión</button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
-        <AnimatePresence>
-          {t.misiones.slice().reverse().map((m, i) => {
-            const [I, c] = TIPOS[m.tipo]
-            const dest = t.destinatarios(m)
-            const hechas = Object.keys(m.completadas).filter((k) => dest.includes(Number(k)))
-            const pct = dest.length ? Math.round((hechas.length / dest.length) * 100) : 0
-            const g = db.grupos.find((x) => x.id === m.grupoId)
-            const avg = hechas.length ? Math.round(hechas.reduce((s, k) => s + m.completadas[k], 0) / hechas.length) : null
-            return (
-              <motion.div key={m.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: .9 }} transition={{ delay: i * .05 }} className="card p-5">
-                <div className="flex items-start gap-3">
-                  <span className={`grid h-11 w-11 place-items-center rounded-2xl ${c}`}><I size={20} /></span>
-                  <div className="flex-1">
-                    <p className="font-display text-lg font-bold leading-tight">{m.titulo}</p>
-                    <p className="text-xs text-black/45">{g?.nombre} · {m.alumnos?.length ? `${m.alumnos.length} alumno(s)` : 'Todo el grupo'} · vence {fmtDate(m.fechaLimite)}</p>
-                  </div>
-                  <button onClick={() => setDel(m)} className="text-black/25 hover:text-red-500"><Trash2 size={16} /></button>
-                </div>
-                <div className="mt-4 flex items-center gap-4">
-                  <Ring pct={pct} />
-                  <div className="space-y-1 text-sm">
-                    <p><b>{hechas.length}</b>/{dest.length} completada(s)</p>
-                    <p className="text-black/50">Promedio: <b className="text-forest">{avg === null ? '—' : `${avg}%`}</b></p>
-                    <div className="flex gap-1.5"><Badge tone="yellow"><Coins size={11} /> {m.recompensa} L$</Badge><Badge tone="gray">{m.xp} XP</Badge><Badge tone="gray">{m.tipo}</Badge></div>
-                  </div>
-                </div>
-              </motion.div>
-            )
-          })}
-        </AnimatePresence>
+      <div className="card overflow-x-auto p-0">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-black/10 text-left text-xs uppercase tracking-wider text-black/50">
+              <th className="px-5 py-3">Misión</th><th className="px-3 py-3">Tipo</th><th className="px-3 py-3">Grupo</th><th className="px-3 py-3">Fecha límite</th>
+              <th className="px-3 py-3 text-center">Entregadas</th><th className="px-3 py-3 text-center">Promedio</th><th className="px-3 py-3 text-center">Recompensa</th><th className="px-5 py-3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.misiones.slice().reverse().map((m) => {
+              const dest = t.destinatarios(m)
+              const hechas = Object.keys(m.completadas).filter((k) => dest.includes(Number(k)))
+              const g = db.grupos.find((x) => x.id === m.grupoId)
+              const avg = hechas.length ? Math.round(hechas.reduce((s, k) => s + m.completadas[k], 0) / hechas.length) : null
+              return (
+                <tr key={m.id} className="border-b border-black/5 last:border-0 hover:bg-black/[.02]">
+                  <td className="px-5 py-3 font-semibold">{m.titulo}</td>
+                  <td className="px-3 py-3 text-black/60">{m.tipo}</td>
+                  <td className="px-3 py-3 text-black/60">{g?.nombre}{m.alumnos?.length ? ` (${m.alumnos.length})` : ''}</td>
+                  <td className="px-3 py-3 text-black/60">{fmtDate(m.fechaLimite)}</td>
+                  <td className="px-3 py-3 text-center">{hechas.length} / {dest.length}</td>
+                  <td className="px-3 py-3 text-center">{avg === null ? '—' : `${avg}%`}</td>
+                  <td className="px-3 py-3 text-center text-black/60">{m.recompensa} L$</td>
+                  <td className="px-5 py-3 text-right"><button onClick={() => setDel(m)} className="text-black/30 hover:text-red-500"><Trash2 size={16} /></button></td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+        {!t.misiones.length && <p className="py-8 text-center text-sm text-black/50">Aún no has creado misiones.</p>}
       </div>
 
-      <div className="card p-6">
-        <p className="mb-3 font-display text-lg font-extrabold"> Recomendar lecturas de Reading Tree</p>
-        <div className="flex flex-wrap gap-3">
-          {READINGS.map((r) => (
-            <button key={r.id} onClick={() => toast(`"${r.titulo}" recomendada a tus grupos`)} className="flex items-center gap-3 rounded-2xl border border-black/5 bg-white px-4 py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-lime">
-              <BookOpen size={22} className="text-forest" /><span><span className="block text-sm font-bold">{r.titulo}</span><span className="text-xs text-black/45">{r.nivel} · {r.min} min</span></span>
-            </button>
-          ))}
-        </div>
-      </div>
 
       <Modal open={!!form} onClose={() => setForm(null)} title="Nueva misión" width="max-w-2xl" dirty={!!form?.titulo}
         footer={(close) => <div className="flex gap-3"><button onClick={close} className="btn-ghost flex-1">Cancelar</button><button onClick={save} disabled={busy} className="btn-lime flex-1">{busy ? 'Asignando…' : 'Asignar misión'}</button></div>}>

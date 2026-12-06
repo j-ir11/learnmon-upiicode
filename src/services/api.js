@@ -7,7 +7,7 @@
 import * as seed from '../data/seed'
 import { LIMMYS } from '../data/catalogs'
 
-const KEY = 'upiicode_lemontree_db_v3'
+const KEY = 'upiicode_lemontree_db_v4'
 const listeners = new Set()
 const wait = (ms = 350) => new Promise((r) => setTimeout(r, ms))
 const clone = (o) => JSON.parse(JSON.stringify(o))

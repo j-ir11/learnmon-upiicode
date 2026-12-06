@@ -22,8 +22,7 @@ export const usuarios = [
   { id: 11, rol: 'Profesor', matricula: 'PROF-001', usuario: 'prof_r_sosa_001', nombre: 'Roberto', apPaterno: 'Sosa', apMaterno: 'Luna', fechaNac: '1994-04-02', correo: 'roberto@lemon.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-03-01', sueldo: 12000, diaPago: 15, horasMes: 24 },
   {
     id: 101, rol: 'Alumno', matricula: 'STUD-001', usuario: 'alu_m_flores_001', nombre: 'MIGUEL ANGEL', apPaterno: 'FLORES', apMaterno: 'VIDAL',
-    // Su cumpleaños es "hoy" para mostrar el mensaje sorpresa en la demo
-    fechaNac: `2012-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`,
+    fechaNac: '2012-03-14',
     correo: 'miguel@lemon.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-08-01',
     nivel: 'Elementary', modulo: 2, cursoId: 3, tipoCurso: 'Grupal', diaPago: 15,
     lemonDollars: 24, racha: 0, xp: 260, progreso: 45, misionesHechas: 2, limmys: ['classic'], insignias: ['primera'],

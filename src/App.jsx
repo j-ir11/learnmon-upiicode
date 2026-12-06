@@ -1,11 +1,12 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { LayoutDashboard, Users, FolderOpen, Sparkles, Shapes, GraduationCap, Home, ClipboardCheck, Target, Award, School, Blocks } from 'lucide-react'
+import { LayoutDashboard, Users, FolderOpen, Sparkles, Shapes, GraduationCap, Home, ClipboardCheck, Target, Award, School, Blocks, Wallet } from 'lucide-react'
 import { AppProvider, useApp } from './context/AppContext'
 import Layout from './components/Layout'
 import Splash from './pages/Splash'
 import Login, { homeFor } from './pages/Login'
 import Dashboard from './pages/admin/Dashboard'
 import Usuarios from './pages/admin/Usuarios'
+import Cobranza from './pages/admin/Cobranza'
 import Expedientes from './pages/admin/Expedientes'
 import Promociones from './pages/admin/Promociones'
 import Grupos from './pages/admin/Grupos'
@@ -23,6 +24,7 @@ import AlumnoApp from './pages/alumno/AlumnoApp'
 const adminNav = [
   { to: '/admin', label: 'Dashboard', title: 'Dashboard Principal', icon: LayoutDashboard },
   { to: '/admin/usuarios', label: 'Usuarios', title: 'Control de Usuarios', icon: Users, module: 'usuarios' },
+  { to: '/admin/cobranza', label: 'Cobranza', title: 'Cobranza', icon: Wallet, module: 'cobranza' },
   { to: '/admin/expedientes', label: 'Expedientes', title: 'Expedientes Digitales', icon: FolderOpen, module: 'expedientes' },
   { to: '/admin/promociones', label: 'Promociones', title: 'Marketing y Promos', icon: Sparkles, module: 'promociones' },
   { to: '/admin/grupos', label: 'Grupos', title: 'Gestión de Grupos', icon: Shapes, module: 'grupos' },
@@ -66,6 +68,7 @@ export default function App() {
           <Route path="/admin" element={<Guard rol="Administrador"><Layout nav={adminNav} extraMenu={adminExtra} center="Admin Center" roleLabel="Administrador" base="/admin" /></Guard>}>
             <Route index element={<Dashboard />} />
             <Route path="usuarios" element={<Usuarios />} />
+            <Route path="cobranza" element={<Cobranza />} />
             <Route path="expedientes" element={<Expedientes />} />
             <Route path="promociones" element={<Promociones />} />
             <Route path="grupos" element={<Grupos />} />

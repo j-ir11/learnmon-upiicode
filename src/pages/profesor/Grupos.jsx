@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Flame, Coins, Target, NotebookPen, Send, Users } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Target, NotebookPen, Send, Users } from 'lucide-react'
 import { Modal, Progress, Avatar, Badge, Segmented } from '../../components/ui'
 import { useApp } from '../../context/AppContext'
 import { teacherData } from './helpers'
@@ -46,33 +46,34 @@ export default function Grupos() {
         </motion.div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {alumnos.map((u, i) => {
-            const pend = t.pendientesDe(u.id).length
-            const ult = t.ultimaAsistencia(u.id)
-            return (
-              <motion.button layout key={u.id} initial={{ opacity: 0, scale: .95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9 }} transition={{ delay: i * .05 }} whileHover={{ y: -4 }}
-                onClick={() => setSel(u.id)} className="card p-5 text-left">
-                <div className="flex items-center gap-3">
-                  <Avatar u={u} size={46} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold">{cap(fullName(u))}</p>
-                    <p className="text-xs text-black/45">{u.matricula} · {age(u.fechaNac)} años · {u.nivel}</p>
-                  </div>
-                  {ult && <Badge tone={asis[ult][1]}>{asis[ult][0]}</Badge>}
-                </div>
-                <div className="mt-4 flex items-center justify-between text-xs font-semibold text-black/50"><span>Progreso del módulo</span><span className="text-forest">{u.progreso}%</span></div>
-                <Progress value={u.progreso} className="mt-1" color={u.progreso >= 80 ? 'bg-forest' : u.progreso < 25 ? 'bg-orange-400' : 'bg-lime'} />
-                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl bg-sage-soft py-2"><Flame size={14} className="mx-auto text-orange-500" /><p className="text-sm font-bold">{u.racha}</p><p className="text-[10px] text-black/45">racha</p></div>
-                  <div className="rounded-xl bg-lemon-pale py-2"><Coins size={14} className="mx-auto text-amber-500" /><p className="text-sm font-bold">{u.lemonDollars}</p><p className="text-[10px] text-black/45">Lemon $</p></div>
-                  <div className={`rounded-xl py-2 ${pend ? 'bg-red-50' : 'bg-lime/15'}`}><Target size={14} className={`mx-auto ${pend ? 'text-red-500' : 'text-forest'}`} /><p className="text-sm font-bold">{pend}</p><p className="text-[10px] text-black/45">pendientes</p></div>
-                </div>
-              </motion.button>
-            )
-          })}
-        </AnimatePresence>
+      <div className="card overflow-x-auto p-0">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-black/10 text-left text-xs uppercase tracking-wider text-black/50">
+              <th className="px-5 py-3">Alumno</th><th className="px-3 py-3">Matrícula</th><th className="px-3 py-3">Edad</th><th className="px-3 py-3">Nivel</th>
+              <th className="px-3 py-3">Última asistencia</th><th className="px-3 py-3 w-48">Avance del módulo</th><th className="px-3 py-3 text-center">Tareas pendientes</th><th className="px-5 py-3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {alumnos.map((u) => {
+              const pend = t.pendientesDe(u.id).length
+              const ult = t.ultimaAsistencia(u.id)
+              return (
+                <tr key={u.id} className="border-b border-black/5 last:border-0 hover:bg-black/[.02]">
+                  <td className="px-5 py-3"><div className="flex items-center gap-3"><Avatar u={u} size={34} /><span className="font-semibold">{cap(fullName(u))}</span></div></td>
+                  <td className="px-3 py-3 text-black/60">{u.matricula}</td>
+                  <td className="px-3 py-3 text-black/60">{age(u.fechaNac)} años</td>
+                  <td className="px-3 py-3 text-black/60">{u.nivel}</td>
+                  <td className="px-3 py-3">{ult ? <Badge tone={asis[ult][1]}>{asis[ult][0]}</Badge> : <span className="text-black/40">—</span>}</td>
+                  <td className="px-3 py-3"><div className="flex items-center gap-2"><Progress value={u.progreso} className="flex-1" /><span className="w-10 text-right text-xs font-semibold">{u.progreso}%</span></div></td>
+                  <td className="px-3 py-3 text-center font-semibold">{pend}</td>
+                  <td className="px-5 py-3 text-right"><button onClick={() => setSel(u.id)} className="text-sm font-bold text-forest hover:underline">Ver detalle</button></td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+        {!alumnos.length && <p className="py-8 text-center text-sm text-black/50">Este grupo aún no tiene alumnos.</p>}
       </div>
 
       <Modal open={!!a} onClose={() => setSel(null)} title="Seguimiento académico" width="max-w-2xl">

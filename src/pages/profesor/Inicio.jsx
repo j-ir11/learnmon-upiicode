@@ -57,36 +57,8 @@ export default function Inicio() {
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.35fr_1fr]">
-        <Section title="Tu lista de hoy" right={<Badge tone="gray">Alertas inteligentes</Badge>} delay={.15}>
-          <div className="space-y-3">
-            <AnimatePresence>
-              {t.alertas.map((al, i) => {
-                const s = tone[al.tipo]
-                const g = t.grupoDe(al.a.id)
-                return (
-                  <motion.div key={al.tipo + al.a.id} layout initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .2 + i * .06 }}
-                    className={`flex flex-wrap items-center gap-3 rounded-2xl border p-3 ${s.card}`}>
-                    <motion.span animate={al.tipo === 'atencion' ? { scale: [1, 1.12, 1] } : {}} transition={{ repeat: Infinity, duration: 1.6 }} className={`grid h-10 w-10 place-items-center rounded-xl ${s.icon}`}><s.Icon size={18} /></motion.span>
-                    <Avatar u={al.a} size={34} />
-                    <div className="min-w-[180px] flex-1">
-                      <p className={`text-xs font-bold uppercase tracking-wider ${s.label}`}>{al.texto}</p>
-                      <p className="text-sm font-semibold">{cap(fullName(al.a))} <span className="font-normal text-black/40">· {g?.nombre}</span></p>
-                      <p className="text-xs text-black/50">{al.det}</p>
-                    </div>
-                    {al.tipo === 'sobresaliente'
-                      ? <button onClick={async () => { await api.reconocimientos.lemonDollars(al.a.id, 5); toast(`+5 Lemon Dollars para ${al.a.nombre.split(' ')[0]}`) }} className="chip bg-lime px-3 py-1.5 text-ink"><Coins size={13} /> Dar 5 L$</button>
-                      : <button onClick={() => toast(`Recordatorio enviado a ${al.a.nombre.split(' ')[0]} y su tutor`)} className="chip bg-white px-3 py-1.5 text-forest-dark shadow-sm"><Send size={13} /> Recordar</button>}
-                    <button onClick={() => navigate(`/profesor/grupos?alumno=${al.a.id}`)} className="grid h-8 w-8 place-items-center rounded-lg bg-white/70 hover:bg-white"><ChevronRight size={16} /></button>
-                  </motion.div>
-                )
-              })}
-            </AnimatePresence>
-            {!t.alertas.length && <p className="py-8 text-center text-sm text-black/50">Todo en orden. ¡Tus alumnos van excelente!</p>}
-          </div>
-        </Section>
-
-        <div className="space-y-6">
+      <div className="grid gap-6">
+        <div className="grid gap-6 xl:grid-cols-2">
           <Section title="Próximas clases" delay={.2}>
             <div className="relative space-y-3 pl-5 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-0.5 before:bg-sage">
               {clases.map((c, i) => (
