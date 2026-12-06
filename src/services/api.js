@@ -74,7 +74,7 @@ export const api = {
 
   auth: {
     async login(user, pass) {
-      await wait(900)
+      await wait(200)
       const u = db.usuarios.find((x) => (x.usuario.toLowerCase() === user.trim().toLowerCase() || x.matricula.toLowerCase() === user.trim().toLowerCase()))
       if (!u || u.password !== pass) throw new Error('Usuario o contraseña incorrectos')
       if (!u.estado) throw new Error('Tu cuenta está inhabilitada. Contacta a administración.')
@@ -89,7 +89,7 @@ export const api = {
   usuarios: {
     ...crud('usuarios'),
     async create(data) {
-      await wait(600)
+      await wait(200)
       const id = nextId(db.usuarios)
       const u = { ...data, id, estado: true, fechaReg: todayISO() }
       if (u.rol === 'Alumno') Object.assign(u, { modulo: 1, lemonDollars: 0, racha: 0, xp: 0, progreso: 0, misionesHechas: 0, limmys: ['classic'], insignias: [] })
@@ -186,7 +186,7 @@ export const api = {
   solicitudes: {
     ...crud('solicitudes'),
     async enviar(data) {
-      await wait(900)
+      await wait(200)
       const item = { ...data, id: nextId(db.solicitudes), fecha: todayISO(), estado: 'Recibida' }
       db.solicitudes.unshift(item)
       log('sistema', 'Solicitud enviada a UPIICODE', `"${data.titulo}" · cotización preliminar ${'$'}${data.cotizacion.min.toLocaleString('es-MX')} - ${'$'}${data.cotizacion.max.toLocaleString('es-MX')}`)

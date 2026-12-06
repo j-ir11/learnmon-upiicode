@@ -20,7 +20,7 @@ export default function Login() {
   const navigate = useNavigate()
 
   const enter = (u) => {
-    setTimeout(() => { login(u); navigate(homeFor(u.rol)) }, 1500)
+    setTimeout(() => { login(u); navigate(homeFor(u.rol)) }, 400)
   }
 
   const submit = async (e) => {
