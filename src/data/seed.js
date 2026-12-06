@@ -30,7 +30,7 @@ export const usuarios = [
 ]
 
 export const grupos = [
-  { id: 1, nombre: '8NV80', profesorId: 11, cursoId: 3, fechaCreacion: '2026-08-10', alumnos: [101], horario: [{ dia: 'Martes', hora: '17:00' }, { dia: 'Jueves', hora: '17:00' }] },
+  { id: 1, nombre: 'KIDS A', profesorId: 11, cursoId: 3, fechaCreacion: '2026-08-10', alumnos: [101], horario: [{ dia: 'Martes', hora: '17:00' }, { dia: 'Jueves', hora: '17:00' }] },
 ]
 
 export const promociones = [
@@ -46,7 +46,7 @@ export const pagos = [
 ]
 
 export const actividad = [
-  { id: 1, tipo: 'alumno', titulo: 'Nuevo Alumno registrado', desc: 'Miguel Angel Flores se unió al grupo 8NV80.', fecha: addDays(-1) + ' 10:30', leida: false },
+  { id: 1, tipo: 'alumno', titulo: 'Nuevo Alumno registrado', desc: 'Miguel Angel Flores se unió al grupo KIDS A.', fecha: addDays(-1) + ' 10:30', leida: false },
   { id: 2, tipo: 'pago', titulo: 'Pago vencido', desc: 'Miguel Angel Flores tiene un pago vencido de $1,500.', fecha: addDays(-1) + ' 09:15', leida: false },
 ]
 
@@ -99,53 +99,21 @@ export const solicitudes = [
   },
 ]
 
-// ── Más registros para que la escuela se vea como en operación real ──
-const ALUMNOS = [
-  ['SOFIA', 'HERNANDEZ', 'RUIZ', 3, 1], ['DIEGO', 'MARTINEZ', 'LOPEZ', 3, 1], ['VALENTINA', 'GARCIA', 'MORA', 3, 1], ['EMILIANO', 'TORRES', 'NAVA', 3, 1],
-  ['REGINA', 'RAMIREZ', 'SOTO', 4, 2], ['JORGE LUIS', 'MENDOZA', 'PEÑA', 4, 2], ['ANDREA', 'CASTILLO', 'VEGA', 4, 2], ['RICARDO', 'JIMENEZ', 'CRUZ', 4, 2],
-  ['XIMENA', 'MORALES', 'DIAZ', 2, 3], ['SANTIAGO', 'REYES', 'LUNA', 2, 3], ['CAMILA', 'ORTIZ', 'RIOS', 2, 3],
-  ['MATEO', 'GUTIERREZ', 'SILVA', 3, 4], ['RENATA', 'AGUILAR', 'FLORES', 3, 4], ['LEONARDO', 'VARGAS', 'PAZ', 3, 4],
-]
-const precioCurso = (id) => cursos.find((c) => c.id === id).precio
+// ── Registros de ejemplo: 2 profesores, 2 grupos y 2 alumnos por grupo ──
 usuarios.push(
   { id: 12, rol: 'Profesor', matricula: 'PROF-002', usuario: 'prof_l_ortega_002', nombre: 'Laura', apPaterno: 'Ortega', apMaterno: 'Salas', fechaNac: '1991-11-20', correo: 'laura@lemon.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-03-01', sueldo: 12000, diaPago: 15, horasMes: 24 },
-  { id: 13, rol: 'Profesor', matricula: 'PROF-003', usuario: 'prof_c_rivas_003', nombre: 'Carlos', apPaterno: 'Rivas', apMaterno: 'Mejía', fechaNac: '1996-06-08', correo: 'carlos@lemon.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-05-15', sueldo: 10000, diaPago: 30, horasMes: 20 },
+  { id: 102, rol: 'Alumno', matricula: 'STUD-002', usuario: 'alu_s_hernandez_002', nombre: 'SOFIA', apPaterno: 'HERNANDEZ', apMaterno: 'RUIZ', fechaNac: '2015-05-21', correo: 'sofia.hernandez@gmail.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-08-03', nivel: 'Elementary', modulo: 2, cursoId: 3, tipoCurso: 'Grupal', diaPago: 15, lemonDollars: 15, racha: 1, xp: 180, progreso: 35, misionesHechas: 1, limmys: ['classic'], insignias: [] },
+  { id: 103, rol: 'Alumno', matricula: 'STUD-003', usuario: 'alu_r_ramirez_003', nombre: 'REGINA', apPaterno: 'RAMIREZ', apMaterno: 'SOTO', fechaNac: '2008-02-11', correo: 'regina.ramirez@gmail.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-08-05', nivel: 'Pre-Intermediate', modulo: 2, cursoId: 4, tipoCurso: 'Grupal', diaPago: 28, lemonDollars: 20, racha: 2, xp: 220, progreso: 50, misionesHechas: 2, limmys: ['classic'], insignias: ['primera'] },
+  { id: 104, rol: 'Alumno', matricula: 'STUD-004', usuario: 'alu_j_mendoza_004', nombre: 'JORGE LUIS', apPaterno: 'MENDOZA', apMaterno: 'PEÑA', fechaNac: '2007-09-30', correo: 'jorge.mendoza@gmail.com', password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-08-06', nivel: 'Pre-Intermediate', modulo: 2, cursoId: 4, tipoCurso: 'Grupal', diaPago: 15, lemonDollars: 12, racha: 0, xp: 150, progreso: 30, misionesHechas: 1, limmys: ['classic'], insignias: [] },
 )
-grupos.push(
-  { id: 2, nombre: 'TEENS-A', profesorId: 12, cursoId: 4, fechaCreacion: '2026-08-12', alumnos: [], horario: [{ dia: 'Lunes', hora: '18:00' }, { dia: 'Miércoles', hora: '18:00' }] },
-  { id: 3, nombre: 'PRESCHOOL-B', profesorId: 13, cursoId: 2, fechaCreacion: '2026-08-14', alumnos: [], horario: [{ dia: 'Martes', hora: '16:00' }, { dia: 'Jueves', hora: '16:00' }] },
-  { id: 4, nombre: 'KIDS-SÁBADO', profesorId: 11, cursoId: 3, fechaCreacion: '2026-09-05', alumnos: [], horario: [{ dia: 'Sábado', hora: '10:00' }] },
-)
-const VENCIDOS = [3, 7, 12]
-const PENDIENTES = [5, 10]
-ALUMNOS.forEach(([nombre, apP, apM, cursoId, grupoId], i) => {
-  const id = 102 + i, n = String(i + 2).padStart(3, '0')
-  usuarios.push({
-    id, rol: 'Alumno', matricula: `STUD-${n}`, usuario: `alu_${nombre[0].toLowerCase()}_${apP.toLowerCase()}_${n}`, nombre, apPaterno: apP, apMaterno: apM,
-    fechaNac: cursoId === 4 ? `200${i % 8}-0${(i % 9) + 1}-1${i % 9}` : `201${(i % 5) + 4}-0${(i % 9) + 1}-2${i % 8}`,
-    correo: `${nombre.split(' ')[0].toLowerCase()}.${apP.toLowerCase()}@gmail.com`, password: 'Lemon123', foto: null, estado: true, fechaReg: '2026-08-0' + ((i % 9) + 1),
-    nivel: cursoId === 4 ? 'Pre-Intermediate' : 'Elementary', modulo: 3, cursoId, tipoCurso: 'Grupal', diaPago: i % 3 ? 15 : 28,
-    lemonDollars: 8 + ((i * 7) % 30), racha: i % 4, xp: 120 + i * 25, progreso: 30 + ((i * 9) % 50), misionesHechas: 1 + (i % 4), limmys: ['classic'], insignias: i % 2 ? ['primera'] : [],
-  })
-  grupos.find((g) => g.id === grupoId).alumnos.push(id)
-  const monto = precioCurso(cursoId), dia = i % 3 ? 15 : 28
-  const actual = VENCIDOS.includes(i) ? 'Vencido' : PENDIENTES.includes(i) ? 'Pendiente' : 'Pagado'
+grupos[0].alumnos.push(102)
+grupos.push({ id: 2, nombre: 'TEENS A', profesorId: 12, cursoId: 4, fechaCreacion: '2026-08-12', alumnos: [103, 104], horario: [{ dia: 'Lunes', hora: '18:00' }, { dia: 'Miércoles', hora: '18:00' }] })
+;[[102, 3, 1500, 15, 'Pagado'], [103, 4, 1800, 28, 'Pendiente'], [104, 4, 1800, 15, 'Vencido']].forEach(([alumnoId, cursoId, monto, dia, actual]) => {
+  const n = pagos.length
   pagos.push(
-    { id: pagos.length + 1, alumnoId: id, modulo: 1, cursoId, monto, fecha: `${monthOffset(-2)}-${dia}`, estado: 'Pagado' },
-    { id: pagos.length + 2, alumnoId: id, modulo: 2, cursoId, monto, fecha: `${monthOffset(-1)}-${dia}`, estado: 'Pagado' },
-    { id: pagos.length + 3, alumnoId: id, modulo: 3, cursoId, monto, fecha: `${monthOffset(0)}-${dia}`, estado: actual },
-    { id: pagos.length + 4, alumnoId: id, modulo: 4, cursoId, monto, fecha: `${monthOffset(1)}-${dia}`, estado: 'Pendiente' },
+    { id: n + 1, alumnoId, modulo: 1, cursoId, monto, fecha: `${monthOffset(-1)}-${dia}`, estado: 'Pagado' },
+    { id: n + 2, alumnoId, modulo: 2, cursoId, monto, fecha: `${monthOffset(0)}-${dia}`, estado: actual },
   )
 })
-grupos.forEach((g) => {
-  [-9, -7, -2].forEach((d, k) => {
-    const registros = {}
-    g.alumnos.forEach((a, j) => { registros[a] = (j + k) % 6 === 0 ? 'A' : (j + k) % 9 === 0 ? 'R' : 'P' })
-    asistencias.push({ id: asistencias.length + 1, grupoId: g.id, fecha: addDays(d), registros })
-  })
-})
-actividad.push(
-  { id: 3, tipo: 'pago', titulo: 'Pago registrado', desc: 'Regina Ramirez pagó $1,800.', fecha: addDays(-2) + ' 18:40', leida: true },
-  { id: 4, tipo: 'sistema', titulo: 'Grupo creado', desc: 'Se abrió el grupo KIDS-SÁBADO con el profesor Roberto Sosa.', fecha: addDays(-3) + ' 12:05', leida: true },
-  { id: 5, tipo: 'pago', titulo: 'Pago vencido', desc: 'Emiliano Torres tiene un pago vencido de $1,500.', fecha: addDays(-4) + ' 09:00', leida: true },
-)
+asistencias[0].registros[102] = 'P'
+asistencias.push({ id: 2, grupoId: 2, fecha: addDays(-2), registros: { 103: 'P', 104: 'A' } })

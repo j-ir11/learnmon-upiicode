@@ -3,7 +3,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Pencil, Trash2, Users, UserRound, GraduationCap, CalendarDays, Plus, X } from 'lucide-react'
 import { PhraseBanner, Field, SelectField, Modal, ConfirmDialog } from '../../components/ui'
 import { useApp } from '../../context/AppContext'
-import { age, fmtDate, todayISO } from '../../utils/format'
+import { age, todayISO } from '../../utils/format'
+
+const DIAS = ['Lunes y Miércoles', 'Martes y Jueves', 'Viernes', 'Sábado']
+const HORAS = ['09:00', '10:00', '11:00', '16:00', '17:00', '18:00', '19:00']
 
 export default function Grupos() {
   const { db, api, toast } = useApp()
@@ -19,7 +22,7 @@ export default function Grupos() {
   const set = (p) => setForm((f) => ({ ...f, ...p }))
 
   const list = db.grupos.filter((g) => `${g.nombre} ${prof(g.profesorId)?.nombre} ${prof(g.profesorId)?.apPaterno} ${curso(g.cursoId)?.nombre}`.toLowerCase().includes(q.toLowerCase()))
-  const open = (g) => { const f = g ? { ...g, alumnos: [...g.alumnos] } : { nombre: '', profesorId: profes[0]?.id, cursoId: db.cursos[0].id, fechaCreacion: todayISO(), alumnos: [], horario: [] }; setForm(f); setOrig(JSON.stringify(f)); setAdding(false) }
+  const open = (g) => { const f = g ? { ...g, alumnos: [...g.alumnos] } : { nombre: '', profesorId: profes[0]?.id, cursoId: db.cursos[0].id, fechaCreacion: todayISO(), alumnos: [], horario: [{ dia: 'Lunes', hora: '17:00' }, { dia: 'Miércoles', hora: '17:00' }] }; setForm(f); setOrig(JSON.stringify(f)); setAdding(false) }
   const save = async () => {
     if (form.nombre.length < 3) { toast('El nombre del grupo debe tener 3-10 caracteres', 'warn'); return }
     setBusy(true)
@@ -77,7 +80,8 @@ export default function Grupos() {
                 <Field label="Nombre de grupo (3-10 caracteres)" icon={Users} value={form.nombre} onChange={(v) => set({ nombre: v.toUpperCase().slice(0, 10) })} />
                 <SelectField label="Profesor" icon={UserRound} value={form.profesorId} onChange={(v) => set({ profesorId: Number(v) })} options={profes.map((p) => ({ value: p.id, label: `${p.nombre} ${p.apPaterno}`.toUpperCase() }))} />
                 <SelectField label="Curso impartido" icon={GraduationCap} value={form.cursoId} onChange={(v) => set({ cursoId: Number(v) })} options={db.cursos.map((c) => ({ value: c.id, label: c.nombre }))} />
-                <Field label="Fecha creación (solo lectura)" icon={CalendarDays} value={fmtDate(form.fechaCreacion)} locked />
+                <SelectField label="Días de clase" icon={CalendarDays} value={(form.horario || []).map((h) => h.dia).join(' y ') || DIAS[0]} onChange={(v) => set({ horario: v.split(' y ').map((d) => ({ dia: d, hora: form.horario?.[0]?.hora || '17:00' })) })} options={DIAS} />
+                <SelectField label="Hora" icon={CalendarDays} value={form.horario?.[0]?.hora || '17:00'} onChange={(v) => set({ horario: (form.horario?.length ? form.horario : [{ dia: 'Lunes' }, { dia: 'Miércoles' }]).map((h) => ({ ...h, hora: v })) })} options={HORAS} />
               </div>
             </div>
             {form.id && (
